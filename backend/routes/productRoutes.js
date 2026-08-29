@@ -10,7 +10,13 @@ router.get("/", async(req, res) => {
 
         console.log("Products found:", products.length);
 
-        res.status(200).json(products);
+        // Format image paths to include /images/ prefix
+        const formattedProducts = products.map(product => ({
+            ...product.toJSON(),
+            image: product.image.startsWith("/images/") ? product.image : `/images/${product.image}`
+        }));
+
+        res.status(200).json(formattedProducts);
 
     } catch (error) {
         console.error(error);
